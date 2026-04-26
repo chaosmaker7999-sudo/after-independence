@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Her Majesty's Trial — On the Eve of Independence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --void:    #010308;
+    --deep:    #020610;
+    --dark:    #040d1c;
+    --navy:    #060f22;
+    --ag:      #00c878; /* aurora green */
+    --at:      #00b8b0; /* aurora teal */
+    --ab:      #1850e8; /* aurora blue */
+    --ap:      #7828d0; /* aurora purple */
+    --am:      #c038a8; /* aurora magenta */
+    --pale-g:  #80ffcc;
+    --pale-b:  #90c8ff;
+    --pale-p:  #cc88ff;
+    --silver:  #d8eeff;
+    --cream:   #f0f8ff;
+    --gold:    #c8a030;
+    --golden:  #e8c050;
+    --glow-g:  0 0 32px rgba(0,200,120,0.5), 0 0 80px rgba(0,150,200,0.25);
+    --glow-p:  0 0 24px rgba(120,40,208,0.5);
+    --border-a:1px solid rgba(0,200,120,0.18);
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--silver);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 17px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='3' fill='%2300c878' opacity='0.9'/%3E%3Ccircle cx='11' cy='11' r='8' fill='none' stroke='%231850e8' stroke-width='0.8' opacity='0.45'/%3E%3C/svg%3E") 11 11, auto;
+  }
+
+  /* ── AURORA BG ── */
+  #aurora-bg { position:fixed; inset:0; z-index:0; overflow:hidden; }
+
+  .sky-base {
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, #010308 0%, #030a16 30%, #040d1e 60%, #050b18 100%);
+  }
+
+  .aurora-band {
+    position:absolute; left:-10%; right:-10%;
+    filter:blur(60px); pointer-events:none;
+    mix-blend-mode:screen; border-radius:60%;
+    animation:auroraShift ease-in-out infinite alternate;
+  }
+  .ab1 {
+    height:280px; top:-60px;
+    background:linear-gradient(180deg, rgba(0,200,120,0) 0%, rgba(0,200,120,0.35) 40%, rgba(0,180,160,0.2) 70%, transparent 100%);
+    animation-duration:12s;
+  }
+  .ab2 {
+    height:240px; top:40px;
+    background:linear-gradient(180deg, transparent 0%, rgba(24,80,232,0.25) 40%, rgba(120,40,208,0.2) 75%, transparent 100%);
+    animation-duration:16s; animation-delay:-5s;
+  }
+  .ab3 {
+    height:200px; top:10px;
+    background:linear-gradient(180deg, transparent 0%, rgba(0,184,176,0.2) 50%, rgba(192,56,168,0.1) 80%, transparent 100%);
+    animation-duration:20s; animation-delay:-9s;
+  }
+  .ab4 {
+    height:180px; top:80px;
+    background:linear-gradient(180deg, transparent 0%, rgba(0,200,120,0.12) 50%, transparent 100%);
+    animation-duration:14s; animation-delay:-3s;
+  }
+  @keyframes auroraShift {
+    0%   { transform:translateX(-8%) scaleY(1)   skewX(-3deg); opacity:0.7; }
+    25%  { transform:translateX(4%)  scaleY(1.12) skewX(2deg);  opacity:1; }
+    50%  { transform:translateX(-4%) scaleY(0.95) skewX(-1deg); opacity:0.85; }
+    75%  { transform:translateX(6%)  scaleY(1.08) skewX(3deg);  opacity:0.95; }
+    100% { transform:translateX(-6%) scaleY(1.05) skewX(-2deg); opacity:0.8; }
+  }
+
+  /* Aurora vertical rays */
+  .ray {
+    position:absolute; top:0; width:2px; pointer-events:none;
+    background:linear-gradient(180deg, transparent 0%, rgba(0,200,120,0.15) 30%, rgba(0,180,160,0.08) 70%, transparent 100%);
+    animation:rayFlicker ease-in-out infinite alternate;
+    filter:blur(2px);
+  }
+  @keyframes rayFlicker {
+    from { opacity:0.2; transform:scaleX(1); }
+    to   { opacity:0.7; transform:scaleX(2.5); }
+  }
+
+  /* Stars */
+  .star { position:absolute; background:#fff; border-radius:50%; pointer-events:none; animation:twinkle ease-in-out infinite; }
+  .star.blue-s { background:#a0c8ff; }
+  .star.green-s { background:#a0ffd8; }
+  @keyframes twinkle {
+    0%,100%{ opacity:0.1; transform:scale(1); }
+    50%    { opacity:0.9; transform:scale(1.6); }
+  }
+
+  /* Shooting star */
+  .shooting {
+    position:absolute; width:120px; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(160,255,216,0.8), transparent);
+    animation:shoot linear infinite; opacity:0;
+    filter:blur(0.5px);
+  }
+  @keyframes shoot {
+    0%   { opacity:0; transform:translate(0,0) rotate(-20deg); }
+    8%   { opacity:1; }
+    70%  { opacity:0.5; }
+    100% { opacity:0; transform:translate(-500px, 250px) rotate(-20deg); }
+  }
+
+  /* Ground reflection glow */
+  .ground-glow {
+    position:absolute; bottom:0; left:0; right:0; height:200px; pointer-events:none;
+    background:linear-gradient(0deg, rgba(0,200,120,0.04) 0%, transparent 100%);
+  }
+
+  .noise-layer {
+    position:absolute; inset:0; pointer-events:none; opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::-webkit-scrollbar { width:4px; }
+  ::-webkit-scrollbar-track { background:var(--void); }
+  ::-webkit-scrollbar-thumb { background:var(--ap); border-radius:2px; }
+
+  /* ── LAYOUT ── */
+  #app { position:relative; z-index:10; max-width:870px; margin:0 auto; padding:20px 16px 60px; }
+
+  .ornament { text-align:center; margin:12px 0; opacity:0.55; }
+  .ornament svg { width:300px; height:22px; }
+
+  /* ── HEADER ── */
+  header { text-align:center; padding:48px 20px 34px; }
+  .icon-main {
+    font-size:3.2rem; line-height:1; display:block; margin-bottom:12px;
+    animation:iconFloat 5s ease-in-out infinite;
+    filter:drop-shadow(0 0 22px rgba(0,200,120,0.9)) drop-shadow(0 0 60px rgba(24,80,232,0.5));
+  }
+  @keyframes iconFloat {
+    0%,100%{ transform:translateY(0) rotate(-2deg); }
+    50%    { transform:translateY(-10px) rotate(2deg); }
+  }
+  .dedication {
+    font-family:'Cinzel',serif; font-size:0.74rem; letter-spacing:0.32em;
+    color:var(--pale-g); text-transform:uppercase; margin-bottom:16px; opacity:0.85;
+  }
+  h1 {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(1.3rem,4.2vw,2.65rem); font-weight:900;
+    background:linear-gradient(135deg, var(--pale-g) 0%, var(--cream) 30%, var(--pale-b) 55%, var(--pale-p) 80%, var(--pale-g) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    line-height:1.22; margin-bottom:10px; letter-spacing:0.04em;
+    filter:drop-shadow(0 2px 18px rgba(0,200,120,0.3));
+    animation:titleShimmer 6s linear infinite;
+    background-size:200%;
+  }
+  @keyframes titleShimmer { 0%{background-position:0%} 100%{background-position:200%} }
+  .subtitle {
+    font-family:'EB Garamond',serif; font-style:italic;
+    font-size:1.08rem; color:var(--pale-b); opacity:0.8; letter-spacing:0.04em;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:26px 0 28px; }
+  .stat-pill {
+    background:linear-gradient(135deg,rgba(4,13,28,0.95),rgba(2,6,16,0.95));
+    border:var(--border-a); border-radius:50px;
+    padding:8px 22px;
+    font-family:'Cinzel',serif; font-size:0.76rem; letter-spacing:0.12em; color:var(--pale-g);
+    display:flex; align-items:center; gap:8px;
+    box-shadow:var(--glow-g), inset 0 1px 0 rgba(0,200,120,0.08);
+  }
+  .stat-pill .val { color:var(--golden); font-family:'EB Garamond',serif; font-size:1rem; font-style:italic; }
+
+  /* ── SECTION PILLS ── */
+  .section-pills { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:20px 0 26px; }
+  .s-pill {
+    background:rgba(4,13,28,0.65); border:1px solid rgba(0,200,120,0.15);
+    border-radius:50px; padding:5px 14px;
+    font-family:'Cinzel',serif; font-size:0.59rem; letter-spacing:0.12em; color:var(--pale-b); text-transform:uppercase;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    background:rgba(0,0,0,0.35); border-radius:50px; height:5px;
+    margin-bottom:32px; overflow:hidden; border:1px solid rgba(0,200,120,0.1);
+  }
+  .progress-bar {
+    height:100%;
+    background:linear-gradient(90deg, var(--ab), var(--ag), var(--at), var(--pale-p), var(--ag));
+    background-size:200%;
+    border-radius:50px; transition:width 0.6s cubic-bezier(.4,0,.2,1);
+    box-shadow:0 0 14px rgba(0,200,120,0.7);
+    animation:barShimmer 3s linear infinite;
+  }
+  @keyframes barShimmer { 0%{background-position:0%} 100%{background-position:200%} }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family:'Cinzel',serif; font-size:0.68rem; letter-spacing:0.35em;
+    text-transform:uppercase; color:var(--pale-g); text-align:center;
+    margin-bottom:22px; opacity:0.65;
+  }
+
+  /* ── CARD ── */
+  .q-card {
+    background:linear-gradient(150deg,rgba(4,13,28,0.97),rgba(2,8,20,0.98));
+    border:1px solid rgba(0,200,120,0.14); border-radius:18px;
+    padding:36px 42px; margin-bottom:20px; position:relative; overflow:hidden;
+    box-shadow:0 10px 55px rgba(0,0,0,0.75), inset 0 1px 0 rgba(0,200,120,0.07);
+    animation:cardIn 0.45s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes cardIn { from{opacity:0;transform:translateY(22px) scale(0.98)} to{opacity:1;transform:translateY(0) scale(1)} }
+  .q-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg,transparent,var(--ab),var(--ag),var(--at),var(--pale-p),var(--ag),var(--ab),transparent);
+    opacity:0.7; animation:borderFlow 4s linear infinite; background-size:200%;
+  }
+  @keyframes borderFlow { 0%{background-position:0%} 100%{background-position:200%} }
+  .q-card::after {
+    content:attr(data-q); position:absolute; right:20px; top:16px;
+    font-family:'Cinzel Decorative',serif; font-size:0.65rem;
+    color:rgba(0,200,120,0.18); letter-spacing:0.1em;
+  }
+  /* Aurora glow inside card */
+  .card-aurora {
+    position:absolute; pointer-events:none; border-radius:50%;
+    width:300px; height:200px; top:-80px; right:-60px;
+    background:radial-gradient(ellipse, rgba(0,200,120,0.05) 0%, rgba(24,80,232,0.03) 50%, transparent 75%);
+    filter:blur(30px);
+    animation:cardGlowPulse 6s ease-in-out infinite alternate;
+  }
+  @keyframes cardGlowPulse {
+    from{opacity:0.5;transform:scale(1);}
+    to{opacity:1;transform:scale(1.15);}
+  }
+
+  .q-num { font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:0.3em; color:var(--ag); text-transform:uppercase; margin-bottom:12px; opacity:0.65; }
+  .q-text { font-size:1.12rem; line-height:1.75; color:var(--cream); margin-bottom:22px; font-weight:500; }
+
+  /* ── OPTIONS ── */
+  .options { display:grid; gap:10px; }
+  .option {
+    display:flex; align-items:flex-start; gap:14px;
+    background:rgba(255,255,255,0.018);
+    border:1px solid rgba(0,200,120,0.1); border-radius:12px;
+    padding:14px 18px; cursor:pointer; transition:all 0.22s ease;
+    font-size:1rem; color:var(--silver); line-height:1.5;
+    position:relative; overflow:hidden;
+  }
+  .option::before {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(135deg,rgba(0,200,120,0.08),rgba(24,80,232,0.04));
+    opacity:0; transition:opacity 0.22s; border-radius:12px;
+  }
+  .option:hover { border-color:rgba(0,200,120,0.45); transform:translateX(5px); }
+  .option:hover::before { opacity:1; }
+  .option:hover .opt-letter { background:rgba(0,80,50,0.7); color:var(--pale-g); border-color:var(--ag); }
+  .opt-letter {
+    min-width:28px; height:28px; border-radius:50%;
+    background:rgba(0,200,120,0.08); border:1px solid rgba(0,200,120,0.22);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Cinzel',serif; font-size:0.7rem; font-weight:700; color:var(--at);
+    flex-shrink:0; margin-top:2px; transition:all 0.22s;
+  }
+  .option.correct { background:rgba(0,80,40,0.28); border-color:rgba(0,200,100,0.5); }
+  .option.correct .opt-letter { background:#053520; color:#60ffb8; border-color:#0a8040; }
+  .option.wrong { background:rgba(120,0,80,0.22); border-color:rgba(200,50,150,0.45); }
+  .option.wrong .opt-letter { background:#3a0030; color:#ff80cc; border-color:#8a1060; }
+  .option.selected { border-color:var(--ag); box-shadow:0 0 0 1px rgba(0,200,120,0.25); }
+  .option.disabled { cursor:default; pointer-events:none; }
+
+  /* ── FEEDBACK ── */
+  .feedback {
+    margin-top:16px; padding:14px 20px; border-radius:10px;
+    font-style:italic; font-size:0.96rem; line-height:1.65;
+    animation:fadeUp 0.38s ease; display:none; border-left:3px solid;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+  .feedback.show { display:block; }
+  .feedback.correct-fb { background:rgba(0,80,40,0.2); border-color:#20c068; color:#90ffcc; }
+  .feedback.wrong-fb   { background:rgba(80,0,60,0.18); border-color:#c040a0; color:#ffaade; }
+
+  /* ── BUTTONS ── */
+  .btn-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px; }
+  .btn {
+    font-family:'Cinzel',serif; font-size:0.76rem; letter-spacing:0.2em;
+    text-transform:uppercase; padding:13px 34px; border-radius:50px; border:none;
+    cursor:pointer; transition:all 0.3s ease; position:relative; overflow:hidden;
+  }
+  .btn::after { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.06); opacity:0; transition:opacity 0.2s; }
+  .btn:hover::after { opacity:1; }
+  .btn:active { transform:scale(0.97); }
+  .btn-primary {
+    background:linear-gradient(135deg,rgba(2,20,50,0.95),rgba(4,40,80,0.95));
+    color:var(--pale-g);
+    box-shadow:var(--glow-g), 0 4px 20px rgba(0,0,0,0.5);
+    border:1px solid rgba(0,200,120,0.35);
+  }
+  .btn-primary:hover { box-shadow:0 0 40px rgba(0,200,120,0.45), var(--glow-g); transform:translateY(-2px); color:var(--golden); }
+  .btn-ghost { background:transparent; color:var(--silver); border:1px solid rgba(0,200,120,0.18); }
+  .btn-ghost:hover { border-color:rgba(0,200,120,0.45); color:var(--pale-g); }
+
+  /* ── SCREENS ── */
+  .screen { animation:screenIn 0.55s ease both; }
+  @keyframes screenIn { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+  .hidden { display:none!important; }
+
+  /* ── LANDING ── */
+  #landing { text-align:center; padding-top:10px; }
+  .lore-block {
+    background:linear-gradient(150deg,rgba(4,13,28,0.78),rgba(2,8,20,0.9));
+    border:var(--border-a); border-radius:16px;
+    padding:30px 34px; font-style:italic; color:var(--silver); font-size:1.06rem; line-height:1.92;
+    position:relative; box-shadow:var(--glow-g), 0 12px 40px rgba(0,0,0,0.6);
+    margin-bottom:28px; max-width:590px; margin-inline:auto;
+  }
+  .lore-block::before { content:''; position:absolute; top:8px; left:8px; right:8px; bottom:8px; border:1px solid rgba(0,200,120,0.08); border-radius:12px; pointer-events:none; }
+  .lore-open { display:block; font-size:4rem; color:var(--ag); opacity:0.4; line-height:0.5; margin-bottom:14px; font-family:'EB Garamond',serif; }
+
+  /* ── NAV ROW ── */
+  .nav-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; flex-wrap:wrap; gap:10px; }
+  .q-counter { font-family:'Cinzel',serif; font-size:0.71rem; letter-spacing:0.25em; color:var(--golden); opacity:0.75; }
+  .badge {
+    background:rgba(2,8,20,0.9); border:var(--border-a); border-radius:50px;
+    padding:6px 18px; font-family:'Cinzel',serif; font-size:0.73rem; letter-spacing:0.15em; color:var(--pale-g); transition:all 0.3s;
+  }
+  .badge.urgent { color:#ff80cc; border-color:rgba(200,50,150,0.5); animation:urgentPulse 0.7s ease infinite alternate; }
+  @keyframes urgentPulse { from{opacity:1} to{opacity:0.5;box-shadow:0 0 14px rgba(200,50,150,0.4)} }
+  .badge.streak { border-color:rgba(200,160,30,0.3); color:var(--golden); }
+
+  /* ── RESULTS ── */
+  #results { text-align:center; padding:20px 0; }
+  .score-ring {
+    width:188px; height:188px; border-radius:50%;
+    background:conic-gradient(var(--ag) var(--pct), rgba(255,255,255,0.04) 0);
+    margin:28px auto; display:flex; align-items:center; justify-content:center; position:relative;
+    box-shadow:var(--glow-g), 0 0 0 4px rgba(0,200,120,0.1);
+    animation:ringIn 1.1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes ringIn { from{transform:scale(0.5) rotate(-90deg);opacity:0} to{transform:scale(1) rotate(0);opacity:1} }
+  .score-ring::before { content:''; position:absolute; inset:14px; border-radius:50%; background:var(--deep); }
+  .score-inner { position:relative; z-index:2; text-align:center; }
+  .score-big {
+    font-family:'Cinzel Decorative',serif; font-size:2.5rem; font-weight:900;
+    background:linear-gradient(135deg, var(--pale-g), var(--golden));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1;
+  }
+  .score-label { font-family:'Cinzel',serif; font-size:0.6rem; letter-spacing:0.25em; color:var(--ag); text-transform:uppercase; margin-top:5px; opacity:0.8; }
+  .verdict-title {
+    font-family:'Cinzel Decorative',serif; font-size:clamp(1.2rem,3.8vw,1.95rem);
+    background:linear-gradient(135deg, var(--pale-g), var(--pale-b), var(--pale-p));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:10px;
+  }
+  .verdict-msg { font-style:italic; font-size:1.05rem; color:var(--silver); opacity:0.85; max-width:520px; margin:0 auto 28px; line-height:1.82; }
+  .result-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin:24px 0; text-align:center; }
+  .r-tile { background:rgba(4,13,28,0.92); border:var(--border-a); border-radius:14px; padding:18px 12px; box-shadow:0 4px 20px rgba(0,0,0,0.5); }
+  .r-tile .rv { font-family:'Cinzel Decorative',serif; font-size:1.6rem; font-weight:700; color:var(--pale-g); line-height:1; margin-bottom:6px; }
+  .r-tile .rl { font-family:'Cinzel',serif; font-size:0.59rem; letter-spacing:0.2em; color:var(--at); text-transform:uppercase; opacity:0.85; }
+  .r-tile.gold-tile .rv { color:var(--golden); }
+
+  /* ── REVIEW ── */
+  .review-card {
+    background:linear-gradient(150deg,rgba(4,13,28,0.97),rgba(2,8,20,0.97));
+    border-radius:14px; padding:28px 34px; margin-bottom:14px;
+    border:1px solid rgba(0,200,120,0.1); position:relative; overflow:hidden;
+    animation:cardIn 0.38s ease both;
+  }
+  .review-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; }
+  .review-card.r-correct::before { background:linear-gradient(90deg,transparent,var(--ag),transparent); }
+  .review-card.r-wrong::before   { background:linear-gradient(90deg,transparent,var(--ap),transparent); }
+  .review-tag {
+    font-family:'Cinzel',serif; font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase;
+    padding:3px 12px; border-radius:50px; display:inline-block; margin-bottom:10px;
+  }
+  .r-correct .review-tag { background:rgba(0,80,40,0.3); color:#80ffcc; border:1px solid rgba(0,200,100,0.25); }
+  .r-wrong   .review-tag { background:rgba(80,0,60,0.3); color:#ffaadd; border:1px solid rgba(192,56,168,0.25); }
+  .review-q { font-size:1rem; color:var(--cream); line-height:1.65; margin-bottom:10px; font-weight:500; }
+  .review-opts { display:flex; flex-direction:column; gap:5px; }
+  .rev-opt { padding:8px 14px; border-radius:8px; font-size:0.91rem; color:var(--silver); border:1px solid transparent; }
+  .rev-opt.ans-correct { background:rgba(0,80,40,0.22); border-color:rgba(0,200,100,0.3); color:#90ffcc; }
+  .rev-opt.ans-wrong   { background:rgba(80,0,60,0.2);  border-color:rgba(192,56,168,0.3); color:#ffaadd; }
+  .rev-opt.ans-normal  { background:rgba(255,255,255,0.018); }
+
+  /* ── STREAK BANNER ── */
+  .streak-banner {
+    position:fixed; top:20px; left:50%; transform:translateX(-50%);
+    background:linear-gradient(135deg,rgba(0,60,40,0.97),rgba(2,20,50,0.97));
+    border:1px solid rgba(0,200,120,0.5); border-radius:50px;
+    padding:10px 30px; font-family:'Cinzel',serif; font-size:0.8rem; letter-spacing:0.2em;
+    color:var(--golden); box-shadow:var(--glow-g);
+    z-index:200; animation:bannerIn 0.4s ease, bannerOut 0.4s ease 2s forwards;
+    pointer-events:none; white-space:nowrap;
+  }
+  @keyframes bannerIn  { from{opacity:0;transform:translateX(-50%) translateY(-22px)} to{opacity:1;transform:translateX(-50%) translateY(0)} }
+  @keyframes bannerOut { from{opacity:1} to{opacity:0;transform:translateX(-50%) translateY(-16px)} }
+
+  /* Particle burst on correct */
+  .burst {
+    position:fixed; pointer-events:none; z-index:150;
+    width:6px; height:6px; border-radius:50%;
+    animation:burstFly ease-out forwards;
+  }
+  @keyframes burstFly {
+    0%   { transform:translate(0,0) scale(1); opacity:1; }
+    100% { transform:var(--tx); opacity:0; }
+  }
+
+  footer { text-align:center; padding:20px; font-family:'Cinzel',serif; font-size:0.6rem; letter-spacing:0.25em; color:rgba(0,200,120,0.25); text-transform:uppercase; }
+
+  @media(max-width:600px){
+    .q-card{padding:22px 16px;}
+    .review-card{padding:18px 14px;}
+    h1{font-size:1.25rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ AURORA BACKGROUND ══ -->
+<div id="aurora-bg">
+  <div class="sky-base"></div>
+  <div class="aurora-band ab1"></div>
+  <div class="aurora-band ab2"></div>
+  <div class="aurora-band ab3"></div>
+  <div class="aurora-band ab4"></div>
+  <div class="ground-glow"></div>
+  <div class="noise-layer"></div>
+  <div id="starsLayer"></div>
+  <div id="raysLayer"></div>
+  <div id="shootingLayer"></div>
+</div>
+
+<div id="app">
+
+  <!-- ═══ LANDING ═══ -->
+  <div id="landing" class="screen">
+    <header>
+      <span class="icon-main">🌌</span>
+      <div class="dedication">For Her Majesty — Mehul — Empress of the Aurora Sky</div>
+      <h1>The Aurora Trial of Knowledge</h1>
+      <p class="subtitle">Chapter: On the Eve of Independence — A Celestial Examination</p>
+      <div class="ornament">
+        <svg viewBox="0 0 300 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="11" x2="120" y2="11" stroke="url(#au1)" stroke-width="1"/>
+          <circle cx="150" cy="11" r="7" fill="#040d1c" opacity="0.9"/>
+          <circle cx="150" cy="11" r="4" fill="#00c878" opacity="0.8"/>
+          <circle cx="127" cy="11" r="2.5" fill="#1850e8" opacity="0.5"/>
+          <circle cx="173" cy="11" r="2.5" fill="#7828d0" opacity="0.5"/>
+          <line x1="180" y1="11" x2="300" y2="11" stroke="url(#au2)" stroke-width="1"/>
+          <defs>
+            <linearGradient id="au1" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00c878" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#1850e8" stop-opacity="0.6"/>
+            </linearGradient>
+            <linearGradient id="au2" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7828d0" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#00c878" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </header>
+
+    <div style="max-width:595px;margin:0 auto;">
+      <div class="lore-block">
+        <span class="lore-open">❝</span>
+        Beneath the dancing lights of the aurora, a scroll unfurls across the sky.<br/>
+        Her Majesty <em>Mehul</em> watches from her celestial throne as the northern lights shimmer.<br/>
+        The chronicles of <em>India on the Eve of Independence</em> await thy wisdom —<br/>
+        British rule, famines, partition, industries — master them all, brave soul. 🌌
+      </div>
+
+      <div class="section-pills">
+        <span class="s-pill">🌠 British Motives</span>
+        <span class="s-pill">🌠 Nature of Economy</span>
+        <span class="s-pill">🌠 Semi-Feudal</span>
+        <span class="s-pill">🌠 Depreciated Economy</span>
+        <span class="s-pill">🌠 Partition Effects</span>
+        <span class="s-pill">🌠 Colonial Economy</span>
+        <span class="s-pill">🌠 Famines</span>
+        <span class="s-pill">🌠 Agriculture</span>
+        <span class="s-pill">🌠 Industries</span>
+        <span class="s-pill">🌠 Infrastructure</span>
+        <span class="s-pill">🌠 Foreign Trade</span>
+        <span class="s-pill">🌠 Inflation</span>
+        <span class="s-pill">🌠 Population</span>
+        <span class="s-pill">🌠 Famous Economists</span>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill">🌌 Questions <span class="val">70</span></div>
+        <div class="stat-pill">🌠 Sections <span class="val">14</span></div>
+        <div class="stat-pill">⏳ Timer <span class="val">30s each</span></div>
+        <div class="stat-pill">🔥 Streak <span class="val" id="landingStreak">0</span></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="startQuiz()">🌌 &nbsp; Illuminate the Trial</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ QUIZ ═══ -->
+  <div id="quiz" class="hidden screen">
+    <div class="nav-row">
+      <div class="q-counter" id="qCounter">Question 1 of 70</div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div class="badge" id="timerBadge">⏳ 30s</div>
+        <div class="badge streak" id="streakBadge">🔥 0</div>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar" style="width:1%"></div>
+    </div>
+    <div class="section-label" id="sectionLabel">Topic 1 — Introduction & British Motives</div>
+    <div class="q-card" id="qCard" data-q="">
+      <div class="card-aurora"></div>
+      <div class="q-num" id="qNum">Question I</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="skipQuestion()">Skip ➤</button>
+      <button class="btn btn-primary hidden" id="nextBtn" onclick="nextQuestion()">Next ➤</button>
+    </div>
+  </div>
+
+  <!-- ═══ RESULTS ═══ -->
+  <div id="results" class="hidden screen">
+    <div class="ornament">
+      <svg viewBox="0 0 300 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="11" x2="120" y2="11" stroke="url(#au3)" stroke-width="1"/>
+        <circle cx="150" cy="11" r="7" fill="#040d1c" opacity="0.9"/>
+        <circle cx="150" cy="11" r="4" fill="#00c878" opacity="0.8"/>
+        <line x1="180" y1="11" x2="300" y2="11" stroke="url(#au4)" stroke-width="1"/>
+        <defs>
+          <linearGradient id="au3" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00c878" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#1850e8" stop-opacity="0.6"/>
+          </linearGradient>
+          <linearGradient id="au4" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7828d0" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#00c878" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <h2 class="verdict-title" id="verdictTitle">Aurora Trial Complete</h2>
+    <p class="verdict-msg" id="verdictMsg"></p>
+    <div class="score-ring" id="scoreRing">
+      <div class="score-inner">
+        <div class="score-big" id="scoreBig">—</div>
+        <div class="score-label">Score</div>
+      </div>
+    </div>
+    <div class="result-grid">
+      <div class="r-tile"><div class="rv" id="rCorrect">—</div><div class="rl">Correct</div></div>
+      <div class="r-tile"><div class="rv" id="rWrong">—</div><div class="rl">Wrong</div></div>
+      <div class="r-tile"><div class="rv" id="rSkipped">—</div><div class="rl">Skipped</div></div>
+      <div class="r-tile gold-tile"><div class="rv" id="rPct">—</div><div class="rl">Accuracy</div></div>
+      <div class="r-tile"><div class="rv" id="rStreak">—</div><div class="rl">Best Streak</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="showReview()">📜 Review Answers</button>
+      <button class="btn btn-ghost" onclick="restartQuiz()">🌌 Try Again</button>
+    </div>
+  </div>
+
+  <!-- ═══ REVIEW ═══ -->
+  <div id="review" class="hidden screen">
+    <header style="text-align:center;margin-bottom:30px;">
+      <span class="icon-main" style="font-size:2rem">📜</span>
+      <h2 style="font-family:'Cinzel Decorative',serif;font-size:1.5rem;background:linear-gradient(135deg,var(--pale-g),var(--pale-b),var(--pale-p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">The Aurora Scroll of Answers</h2>
+    </header>
+    <div id="reviewList"></div>
+    <div class="btn-row" style="margin-top:26px;">
+      <button class="btn btn-primary" onclick="showResults()">← Back to Results</button>
+      <button class="btn btn-ghost" onclick="restartQuiz()">🌌 Try Again</button>
+    </div>
+  </div>
+</div>
+
+<footer>Woven from the light of the aurora 🌌 For Her Majesty Mehul — An Eternal Celestial Pledge &copy; 2025</footer>
+
+<script>
+const questions = [
+  // Topic 1: Introduction & British Motives
+  {s:"Introduction & British Motives",q:"When did India get independence?",o:["15 August 1946","15 August 1947","26 January 1950","15 August 1945"],a:1},
+  {s:"Introduction & British Motives",q:"How many years of British rule did India experience before independence?",o:["100 years","150 years","200 years","250 years"],a:2},
+  {s:"Introduction & British Motives",q:"What were the two main motives of British rule in India?",o:["To develop Indian industries and increase exports","To fetch raw materials from India and sell finished goods in Indian markets","To make India self-reliant and prosperous","To establish democracy and education"],a:1},
+  {s:"Introduction & British Motives",q:"Which crop were Indian farmers forced to grow for use as dyeing material in British textile industries?",o:["Cotton","Jute","Indigo","Tea"],a:2},
+  {s:"Introduction & British Motives",q:"According to the chapter, what was the sole objective of each policy adopted by the British government?",o:["To develop Indian economy","To exploit India for the selfish interest of England","To spread education in India","To make India an industrial nation"],a:1},
+  // Topic 2: Nature of Economy
+  {s:"Nature of Indian Economy",q:"According to Dr. Karam Singh Gill, what type of economy was India on the eve of independence?",o:["Developed and capitalist","Underdeveloped, stagnant, colonial and semi-feudal","Industrialized and modern","Socialist and self-reliant"],a:1},
+  {s:"Nature of Indian Economy",q:"What was the per capita income in India in 1947–48?",o:["₹500","₹1,000","₹230","₹50"],a:2},
+  {s:"Nature of Indian Economy",q:"What percentage of India's working population was engaged in agriculture in 1948?",o:["50%","60%","70%","80%"],a:2},
+  {s:"Nature of Indian Economy",q:"What was the per hectare productivity of rice in India in 1947?",o:["2,468 kg","710 kg","1,000 kg","500 kg"],a:1},
+  {s:"Nature of Indian Economy",q:"What was the per hectare productivity of wheat in India in 1947?",o:["660 kg","1,850 kg","500 kg","3,507 kg"],a:0},
+  {s:"Nature of Indian Economy",q:"What was the power generation capacity in India in 1948?",o:["5,000 MW","10,000 MW","2,100 MW","1,000 MW"],a:2},
+  {s:"Nature of Indian Economy",q:"What percentage of India's population lived in urban areas in 1948?",o:["30%","14%","25%","50%"],a:1},
+  {s:"Nature of Indian Economy",q:"What was the literacy rate in India in 1948?",o:["50%","30%","18%","10%"],a:2},
+  {s:"Nature of Indian Economy",q:"What was the growth rate of per capita income in India from 1896 to 1945?",o:["2% per annum","1% per annum","0.5% per annum","5% per annum"],a:2},
+  {s:"Nature of Indian Economy",q:"Which economist defined underdeveloped economy as having low levels of living, absolute poverty, low per capita income, etc.?",o:["R.P. Dutt","Dr. Karam Singh Gill","M.P. Todaro","Kuznets"],a:2},
+  // Topic 3: Semi-Feudal Economy
+  {s:"Semi-Feudal Economy",q:"Which land revenue system gave ownership rights to Zamindars?",o:["Ryotwari system","Mahalwari system","Zamindari system","All of the above"],a:2},
+  {s:"Semi-Feudal Economy",q:"Which of the following was a capitalist enterprise in agriculture during British rule?",o:["Subsistence farming","Tea, rubber and coffee plantations","Zamindari farming","Crop rotation"],a:1},
+  {s:"Semi-Feudal Economy",q:"The mixture of feudalism and capitalism in Indian economy was called:",o:["Mixed economy","Socialist economy","Semi-feudal economy","Capitalist economy"],a:2},
+  // Topic 4: Depreciated Economy
+  {s:"Depreciated Economy",q:"Why did Indian economy become a depreciated economy after World War II?",o:["Due to excessive use and wear & tear of machinery","Due to lack of raw materials","Due to high taxes","Due to British policies"],a:0},
+  {s:"Depreciated Economy",q:"Which sector faced tremendous depreciation during World War II affecting traffic?",o:["Banking sector","Railway system","Agriculture sector","Textile industry"],a:1},
+  // Topic 5: Disintegrated Economy (Partition)
+  {s:"Disintegrated Economy — Partition Effects",q:"After partition, what percentage of population came to India?",o:["90%","82%","70%","50%"],a:1},
+  {s:"Disintegrated Economy — Partition Effects",q:"After partition, which area became a surplus food producing area?",o:["India","East Pakistan","West Pakistan","Both India and East Pakistan"],a:2},
+  {s:"Disintegrated Economy — Partition Effects",q:"What problem did Indian jute mills face after partition?",o:["Lack of labour","Acute shortage of raw jute","Lack of market","High taxes"],a:1},
+  {s:"Disintegrated Economy — Partition Effects",q:"How much pre-partition debt is still owed by Pakistan to India?",o:["₹100 crore","₹500 crore","₹300 crore","₹1,000 crore"],a:2},
+  {s:"Disintegrated Economy — Partition Effects",q:"Which of the following markets went to Pakistan after partition?",o:["Karachi","Lahore","Dhaka","All of the above"],a:3},
+  {s:"Disintegrated Economy — Partition Effects",q:"What happened to skilled Muslim artisans after partition?",o:["They got better jobs in India","They migrated to East/West Pakistan","They were promoted","They started new industries"],a:1},
+  // Topic 6: Colonial Economy
+  {s:"Colonial Economy",q:"What type of economy was India prior to independence?",o:["Self-sufficient economy","Colony of British government","Industrial economy","Trading economy"],a:1},
+  {s:"Colonial Economy",q:"How did Britishers force Indians to export raw materials?",o:["By giving subsidies","At very low price","By providing free transport","By giving bonuses"],a:1},
+  {s:"Colonial Economy",q:"What was the result of British colonial policy on Indian cottage industries?",o:["They flourished","They were almost ruined","They became modern","They were exported"],a:1},
+  // Topic 7: Frequent Famines
+  {s:"Frequent Famines",q:"How many famines did India face between 1855 to 1908?",o:["10","15","20","25"],a:2},
+  {s:"Frequent Famines",q:"When did the severe Bengal Famine occur and how many people died?",o:["1943, 30 lakh people","1945, 10 lakh people","1900, 50 lakh people","1920, 20 lakh people"],a:0},
+  {s:"Frequent Famines",q:"What is meant by 'Purchasing Power Famines'?",o:["Foodgrains were not available","Foodgrains were available but at prices beyond reach of poor","No food production","Government stopped food supply"],a:1},
+  {s:"Frequent Famines",q:"Which of the following was NOT a cause of frequent famines during British rule?",o:["Dependence on rainfall","Export of foodgrains","Development of irrigation facilities","Forced commercialisation of agriculture"],a:2},
+  // Topic 8: Agriculture
+  {s:"Agriculture on Eve of Independence",q:"How much land was under cultivation in India in 1947?",o:["10 crore hectare","13 crore hectare","20 crore hectare","5 crore hectare"],a:1},
+  {s:"Agriculture on Eve of Independence",q:"What was the total foodgrain production in India in 1947?",o:["1,000 lakh tonnes","527 lakh tonnes","200 lakh tonnes","800 lakh tonnes"],a:1},
+  {s:"Agriculture on Eve of Independence",q:"Which of the following was NOT a land tenure system in British India?",o:["Zamindari system","Mahalwari system","Ryotwari system","Cooperative system"],a:3},
+  {s:"Agriculture on Eve of Independence",q:"What problem arose due to decay of cottage industries and lack of alternative employment?",o:["More urbanisation","More pressure of population on land","Increase in industries","Decrease in population"],a:1},
+  // Topic 9: Industries
+  {s:"Industries on Eve of Independence",q:"After partition, what percentage of large scale industries came to India?",o:["100%","75%","91%","50%"],a:2},
+  {s:"Industries on Eve of Independence",q:"Which was the only basic industry in India at the time of independence?",o:["Cotton textile","Jute manufacturing","Tata Iron and Steel Mills","Sugar industry"],a:2},
+  {s:"Industries on Eve of Independence",q:"What was the total steel production in India in 1947?",o:["50 lakh tonnes","13 lakh tonnes","5 lakh tonnes","30 lakh tonnes"],a:1},
+  {s:"Industries on Eve of Independence",q:"What was the production of cloth in India in 1947?",o:["1,000 crore square metres","421 crore square metres","200 crore square metres","7,629 crore square metres"],a:1},
+  {s:"Industries on Eve of Independence",q:"What was the production of sugar in India in 1947?",o:["50 lakh tonnes","10 lakh tonnes","359 lakh tonnes","5 lakh tonnes"],a:1},
+  {s:"Industries on Eve of Independence",q:"What was the production of cement in India in 1947?",o:["100 lakh tonnes","26 lakh tonnes","3,560 lakh tonnes","50 lakh tonnes"],a:1},
+  {s:"Industries on Eve of Independence",q:"Which system was adopted by Britishers to manage industries in India?",o:["Cooperative system","Managing Agency System","Public sector system","Joint sector system"],a:1},
+  // Topic 10: Infrastructure & Capital Formation
+  {s:"Infrastructure & Capital Formation",q:"What was the length of railway lines in India in 1948?",o:["1,00,000 km","53,596 km","20,000 km","80,000 km"],a:1},
+  {s:"Infrastructure & Capital Formation",q:"How many villages were electrified in India at the time of independence?",o:["30,000","10,000","3,000","50,000"],a:2},
+  {s:"Infrastructure & Capital Formation",q:"What was the rate of capital formation as percentage of net domestic product?",o:["15%","10%","6.8%","20%"],a:2},
+  {s:"Infrastructure & Capital Formation",q:"What was the rate of saving in India at the time of independence?",o:["15%","7%","20%","5%"],a:1},
+  {s:"Infrastructure & Capital Formation",q:"How many bank branches were there in India at the time of independence?",o:["10,000","4,115","1,000","50,000"],a:1},
+  // Topic 11: Foreign Trade
+  {s:"Foreign Trade",q:"What was the total foreign trade of India in 1947–48?",o:["₹500 crore","₹792 crore","₹1,000 crore","₹300 crore"],a:1},
+  {s:"Foreign Trade",q:"Which country was India's largest trading partner before independence?",o:["USA","England","Russia","Japan"],a:1},
+  {s:"Foreign Trade",q:"What was England's share in India's exports before independence?",o:["50%","34%","20%","10%"],a:1},
+  {s:"Foreign Trade",q:"What type of balance of trade did India enjoy before independence?",o:["Deficit balance of trade","Surplus balance of trade","Equal balance of trade","No trade"],a:1},
+  {s:"Foreign Trade",q:"What was the surplus balance of trade in 1946–47?",o:["₹100 crore","₹31 crore","₹50 crore","₹14 crore"],a:1},
+  // Topic 12: Inflation
+  {s:"Inflation",q:"What was the wholesale price index in 1939–40?",o:["100","125","200","308"],a:1},
+  {s:"Inflation",q:"What was the wholesale price index in 1947–48?",o:["125","200","308","400"],a:2},
+  {s:"Inflation",q:"What was one of the main causes of inflation in India at the time of independence?",o:["Increase in agricultural production","Expansion of currency to buy war equipments","Decrease in government expenditure","Reduction in money supply"],a:1},
+  // Topic 13: Population
+  {s:"Population",q:"What was India's population in 1950–51?",o:["20 crore","36 crore","50 crore","100 crore"],a:1},
+  {s:"Population",q:"What was the birth rate in India in 1950–51?",o:["20 per thousand","40 per thousand","60 per thousand","10 per thousand"],a:1},
+  {s:"Population",q:"What was the death rate in India in 1950–51?",o:["10 per thousand","27 per thousand","50 per thousand","15 per thousand"],a:1},
+  {s:"Population",q:"What was the average life expectancy in India at the time of independence?",o:["50 years","60 years","31 years","40 years"],a:2},
+  // Topic 14: Famous Economists & Miscellaneous
+  {s:"Famous Economists & Miscellaneous",q:"Who said 'Though India was not a poor country, thanks to British rule, it is a country of poor people'?",o:["M.P. Todaro","Dr. Karam Singh Gill","R.P. Dutt","Kuznets"],a:2},
+  {s:"Famous Economists & Miscellaneous",q:"Who classified Indian economy as underdeveloped, stagnant, colonial and semi-feudal?",o:["R.P. Dutt","Dr. Karam Singh Gill","M.P. Todaro","Dadabhai Naoroji"],a:1},
+  {s:"Famous Economists & Miscellaneous",q:"Who provided the growth rate data of per capita income in India from 1896–1945?",o:["R.P. Dutt","M.P. Todaro","Kuznets","Adam Smith"],a:2},
+  {s:"Famous Economists & Miscellaneous",q:"Which war rendered Indian economy a depreciated economy?",o:["World War I","World War II","Indo-Pak war","Anglo-Afghan war"],a:1},
+  {s:"Famous Economists & Miscellaneous",q:"What was the length of pucca roads in India in 1948?",o:["1 lakh km","1.55 lakh km","2 lakh km","50,000 km"],a:1},
+  {s:"Famous Economists & Miscellaneous",q:"What was the total credit of banks at the time of independence?",o:["₹1,000 crore","₹390 crore","₹680 crore","₹100 crore"],a:1},
+  {s:"Famous Economists & Miscellaneous",q:"Which of the following was NOT an export of India before independence?",o:["Cotton textiles","Foodgrains","Machinery","Jute manufactures"],a:2},
+  {s:"Famous Economists & Miscellaneous",q:"What was the production of crude oil in India in 1947?",o:["1 lakh tonnes","30,000 tonnes","10,000 tonnes","50,000 tonnes"],a:1},
+  {s:"Famous Economists & Miscellaneous",q:"What was the total foreign trade of India in 1939?",o:["₹792 crore","₹321 crore","₹500 crore","₹1,000 crore"],a:1},
+];
+
+const letters=['A','B','C','D'];
+const TOTAL=questions.length;
+let current=0,score=0,wrong=0,skipped=0,answers=[];
+let streak=0,bestStreak=0;
+let timerInt=null,timeLeft=30,answered=false;
+const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV','XXV','XXVI','XXVII','XXVIII','XXIX','XXX','XXXI','XXXII','XXXIII','XXXIV','XXXV','XXXVI','XXXVII','XXXVIII','XXXIX','XL','XLI','XLII','XLIII','XLIV','XLV','XLVI','XLVII','XLVIII','XLIX','L','LI','LII','LIII','LIV','LV','LVI','LVII','LVIII','LIX','LX','LXI','LXII','LXIII','LXIV','LXV','LXVI','LXVII','LXVIII','LXIX','LXX'];
+
+function show(id){['landing','quiz','results','review'].forEach(s=>document.getElementById(s).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function startQuiz(){current=0;score=0;wrong=0;skipped=0;answers=[];streak=0;bestStreak=0;show('quiz');renderQ();}
+
+function renderQ(){
+  if(current>=TOTAL){endQuiz();return;}
+  answered=false;
+  const q=questions[current];
+  document.getElementById('qCounter').textContent=`Question ${current+1} of ${TOTAL}`;
+  document.getElementById('sectionLabel').textContent=`Topic — ${q.s}`;
+  document.getElementById('qNum').textContent=`Question ${roman[current]||current+1}`;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qCard').dataset.q=`Q.${current+1}`;
+  document.getElementById('progressBar').style.width=`${(current/TOTAL)*100}%`;
+  document.getElementById('streakBadge').textContent=`🔥 ${streak}`;
+  const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';
+  document.getElementById('nextBtn').classList.add('hidden');
+  const box=document.getElementById('optionsBox');box.innerHTML='';
+  q.o.forEach((opt,i)=>{
+    const d=document.createElement('div');d.className='option';
+    d.innerHTML=`<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    d.onclick=()=>pick(i);box.appendChild(d);
+  });
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInt);timeLeft=30;updTimer();
+  timerInt=setInterval(()=>{timeLeft--;updTimer();if(timeLeft<=0){clearInterval(timerInt);if(!answered)timeUp();}},1000);
+}
+function updTimer(){const b=document.getElementById('timerBadge');b.textContent=`⏳ ${timeLeft}s`;b.className='badge'+(timeLeft<=8?' urgent':'');}
+
+function timeUp(){
+  if(answered)return;answered=true;skipped++;streak=0;
+  answers.push({chosen:-1,correct:questions[current].a});
+  disableOpts();document.querySelectorAll('.option')[questions[current].a].classList.add('correct');
+  showFB(false,true);document.getElementById('nextBtn').classList.remove('hidden');
+  document.getElementById('streakBadge').textContent=`🔥 0`;
+}
+
+function pick(idx){
+  if(answered)return;answered=true;clearInterval(timerInt);
+  const q=questions[current];disableOpts();
+  if(idx===q.a){
+    score++;streak++;if(streak>bestStreak)bestStreak=streak;
+    document.querySelectorAll('.option')[idx].classList.add('correct','selected');
+    answers.push({chosen:idx,correct:q.a});showFB(true,false);
+    spawnBurst();
+    if(streak>=3&&streak%3===0)showStreakBanner(streak);
+  } else {
+    wrong++;streak=0;
+    document.querySelectorAll('.option')[idx].classList.add('wrong','selected');
+    document.querySelectorAll('.option')[q.a].classList.add('correct');
+    answers.push({chosen:idx,correct:q.a});showFB(false,false);
+  }
+  document.getElementById('streakBadge').textContent=`🔥 ${streak}`;
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+function disableOpts(){document.querySelectorAll('.option').forEach(o=>o.classList.add('disabled'));}
+
+function showFB(correct,skp){
+  const fb=document.getElementById('feedback');
+  if(skp){fb.className='feedback wrong-fb show';fb.textContent="⏳ The aurora dims — time has elapsed. The answer shines across the sky.";}
+  else if(correct){
+    fb.className='feedback correct-fb show';
+    const m=['🌌 The aurora blazes in triumph — correct!','🌠 A shooting star seals thy victory!','✨ The northern lights dance for thee!','💚 Magnificent! The aurora crowns thy answer!','🌌 Her Majesty smiles from the celestial throne!'];
+    fb.textContent=m[Math.floor(Math.random()*m.length)];
+  } else {
+    fb.className='feedback wrong-fb show';
+    const m=['🌑 The aurora fades — a shadow of error.','💜 The northern lights reveal a different truth.','🌠 A falling star — study the scrolls deeper.','🌌 The cosmic record is marked — revisit this topic.','💙 The correct answer illuminates the sky above.'];
+    fb.textContent=m[Math.floor(Math.random()*m.length)];
+  }
+}
+
+function spawnBurst(){
+  const card=document.getElementById('qCard');
+  const rect=card.getBoundingClientRect();
+  const cx=rect.left+rect.width/2, cy=rect.top+60;
+  const colors=['#00c878','#00b8b0','#1850e8','#7828d0','#c038a8','#80ffcc','#a0c8ff'];
+  for(let i=0;i<12;i++){
+    const b=document.createElement('div');b.className='burst';
+    const angle=(i/12)*Math.PI*2;
+    const dist=60+Math.random()*80;
+    const tx=`translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) scale(0)`;
+    b.style.cssText=`left:${cx}px;top:${cy}px;background:${colors[i%colors.length]};animation-duration:${0.6+Math.random()*0.4}s;--tx:${tx};`;
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),1100);
+  }
+}
+
+function showStreakBanner(n){
+  const ex=document.querySelector('.streak-banner');if(ex)ex.remove();
+  const b=document.createElement('div');b.className='streak-banner';
+  const msgs={3:'🌠 TRIPLE AURORA — The sky ignites!',6:'🌌 SIX STREAK — Northern lights roar!',9:'✨ NINE CHAIN — Celestial champion!',12:'💚 TWELVE — Her Majesty rises!',15:'🌟 FIFTEEN — Aurora Empress!',20:'🌌 TWENTY — Goddess of the Sky!'};
+  b.textContent=msgs[n]||`🌠 ${n} STREAK — Aurora Legend!`;
+  document.body.appendChild(b);setTimeout(()=>b.remove(),2600);
+}
+
+function skipQuestion(){
+  if(answered)return;clearInterval(timerInt);skipped++;streak=0;
+  answers.push({chosen:-1,correct:questions[current].a});answered=true;
+  disableOpts();document.querySelectorAll('.option')[questions[current].a].classList.add('correct');
+  showFB(false,true);document.getElementById('nextBtn').classList.remove('hidden');
+  document.getElementById('streakBadge').textContent=`🔥 0`;
+}
+function nextQuestion(){current++;renderQ();}
+
+function endQuiz(){
+  clearInterval(timerInt);
+  const pct=Math.round((score/TOTAL)*100);
+  document.getElementById('progressBar').style.width='100%';
+  document.getElementById('scoreRing').style.setProperty('--pct',`${pct*3.6}deg`);
+  document.getElementById('scoreBig').textContent=`${score}/${TOTAL}`;
+  document.getElementById('rCorrect').textContent=score;
+  document.getElementById('rWrong').textContent=wrong;
+  document.getElementById('rSkipped').textContent=skipped;
+  document.getElementById('rPct').textContent=pct+'%';
+  document.getElementById('rStreak').textContent=bestStreak;
+  let title,msg;
+  if(pct>=90){title='🌌 Aurora Empress of Knowledge';msg='The northern lights erupt in a celestial symphony — thou hast mastered every question! Her Majesty Mehul descends from the Aurora Throne to personally crown thee as the supreme scholar of Independence history!';}
+  else if(pct>=75){title='🌠 Champion of the Northern Lights';msg='The aurora blazes brilliantly in thy honour! A magnificent performance across all topics. Her Majesty nods with great pride — sharpen thy knowledge and the celestial throne shall be thine!';}
+  else if(pct>=60){title:'✨ Celestial Scholar of the Court';msg:'A worthy journey through the aurora sky! Her Majesty sees great promise in thee. Return to the chronicles of Independence and rise higher among the stars.'}
+  else if(pct>=40){title='💙 Apprentice of the Aurora';msg="The lights flicker with hope for thee, young scholar. Her Majesty commands — revisit the scrolls of India's independence era. Rise and illuminate thy knowledge!";}
+  else{title='🌑 The Celestial Decree';msg="Her Majesty Mehul has inscribed upon the stars her decree — the chapter 'On the Eve of Independence' must be mastered before thy next aurora trial!";}
+  document.getElementById('verdictTitle').textContent=title;
+  document.getElementById('verdictMsg').textContent=msg;
+  show('results');
+}
+
+function showReview(){
+  const list=document.getElementById('reviewList');list.innerHTML='';
+  questions.forEach((q,i)=>{
+    const ans=answers[i];if(!ans)return;
+    const isC=ans.chosen===ans.correct,wasS=ans.chosen===-1;
+    const card=document.createElement('div');card.className=`review-card ${isC?'r-correct':'r-wrong'}`;
+    const tag=isC?'✓ Correct':(wasS?'⏭ Skipped':'✗ Wrong');
+    const opts=q.o.map((opt,oi)=>{
+      let cls='ans-normal';
+      if(oi===q.a)cls='ans-correct';
+      else if(ans&&oi===ans.chosen&&oi!==q.a)cls='ans-wrong';
+      return`<div class="rev-opt ${cls}">${letters[oi]}) ${opt}</div>`;
+    }).join('');
+    card.innerHTML=`<span class="review-tag">${tag}</span><div class="review-q">Q${i+1}. ${q.q}</div><div class="review-opts">${opts}</div>`;
+    list.appendChild(card);
+  });
+  show('review');
+}
+function showResults(){show('results');}
+function restartQuiz(){startQuiz();}
+
+/* ══ AURORA ATMOSPHERE ══ */
+(function(){
+  // Stars — white, blue-tinted, green-tinted
+  const sl=document.getElementById('starsLayer');
+  const types=['','','','blue-s','blue-s','green-s'];
+  for(let i=0;i<200;i++){
+    const s=document.createElement('div');s.className='star';
+    const t=types[Math.floor(Math.random()*types.length)];
+    if(t)s.classList.add(t);
+    const sz=0.4+Math.random()*2.6;
+    s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${sz}px;height:${sz}px;animation-duration:${1.5+Math.random()*6}s;animation-delay:${Math.random()*8}s;`;
+    sl.appendChild(s);
+  }
+
+  // Aurora vertical rays
+  const rl=document.getElementById('raysLayer');
+  for(let i=0;i<22;i++){
+    const r=document.createElement('div');r.className='ray';
+    const h=100+Math.random()*250;
+    const colors=['rgba(0,200,120,0.18)','rgba(24,80,232,0.14)','rgba(120,40,208,0.12)','rgba(0,184,176,0.15)'];
+    const col=colors[Math.floor(Math.random()*colors.length)];
+    r.style.cssText=`left:${Math.random()*100}vw;height:${h}px;background:linear-gradient(180deg,transparent,${col},transparent);animation-duration:${2+Math.random()*5}s;animation-delay:${Math.random()*8}s;`;
+    rl.appendChild(r);
+  }
+
+  // Shooting stars
+  const ssl=document.getElementById('shootingLayer');
+  for(let i=0;i<6;i++){
+    const sh=document.createElement('div');sh.className='shooting';
+    sh.style.cssText=`left:${30+Math.random()*50}vw;top:${5+Math.random()*35}vh;animation-duration:${5+Math.random()*10}s;animation-delay:${Math.random()*20}s;`;
+    ssl.appendChild(sh);
+  }
+})();
+</script>
+</body>
+</html>
